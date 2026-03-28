@@ -1,0 +1,49 @@
+version: "3.8"
+
+services:
+
+  mongodb:
+    image: mongo
+    container_name: mongodb
+    ports:
+      - "27017:27017"
+
+  mysql:
+    image: mysql:8
+    container_name: mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: A14a1425@
+      MYSQL_DATABASE: eventzen
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  auth:
+    build: ./services/user-service-node
+    ports:
+      - "5001:5000"
+    environment:
+      - MONGO_URI=mongodb://mongodb:27017/eventzen_users
+    depends_on:
+      - mongodb
+
+  event:
+    build: ./services/event-service-springboot/event-service
+    ports:
+      - "8081:8081"
+    depends_on:
+      - mysql
+
+  budget:
+    build: ./services/budget-service-dotnet
+    ports:
+      - "5002:5000"
+
+  frontend:
+    build: ./frontend/event-frontend
+    ports:
+      - "3000:80"
+
+volumes:
+  mysql_data:
