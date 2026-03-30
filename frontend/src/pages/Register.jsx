@@ -10,18 +10,33 @@ export default function Register() {
   const role = params.get("role") || "user"; // default to user if no role
   const navigate = useNavigate();
 
-  const handleRegister = async () => {
-    try {
-      console.log("Registering with:", { name, email, password, role });
-      await registerUser({ name, email, password, role });
+  // const handleRegister = async () => {
+  //   try {
+  //     console.log("Registering with:", { name, email, password, role });
+  //     await registerUser({ name, email, password, role });
 
-      alert("Registered successfully 💜");
-      navigate(`/login?role=${role}`);
-    } catch (err) {
-      console.log(err);
-      alert("Registration failed ❌");
-    }
-  };
+  //     alert("Registered successfully 💜");
+  //     navigate(`/login?role=${role}`);
+  //   } catch (err) {
+  //     console.log(err);
+  //     alert("Registration failed ❌");
+  //   }
+  // };
+  const handleRegister = async () => {
+  if (!name || !email || !password) {
+    alert("Please fill all fields");
+    return;
+  }
+
+  try {
+    await registerUser({ name, email, password, role });
+
+    alert("Registered successfully 💜");
+    navigate(`/login?role=${role}`);
+  } catch (err) {
+    alert(err.response?.data?.message || "Registration failed ❌");
+  }
+};
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-lavender">

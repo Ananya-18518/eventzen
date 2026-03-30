@@ -78,19 +78,57 @@ export default function Login() {
 //   }
 // };
 
+// const handleLogin = async () => {
+//   try {
+//     const res = await loginUser({ email, password });
+
+//     console.log("FULL RESPONSE:", res.data);
+
+//     // 🔥 old data clear (important)
+//     localStorage.clear();
+
+//     localStorage.setItem("token", res.data.token);
+//     localStorage.setItem("role", res.data.role);
+
+//     // ✅ CORRECT USER STORE
+//     localStorage.setItem(
+//       "user",
+//       JSON.stringify({
+//         name: res.data.user?.name,
+//         email: res.data.user?.email,
+//       })
+//     );
+
+//     console.log("STORED USER:", {
+//       name: res.data.user?.name,
+//       email: res.data.user?.email,
+//     });
+
+//     if (res.data.role === "admin") {
+//       navigate("/dashboard/admin");
+//     } else {
+//       navigate("/dashboard/user");
+//     }
+
+//   } catch (err) {
+//     alert("Login Failed ❌");
+//     console.log(err);
+//   }
+// };
 const handleLogin = async () => {
+  if (!email || !password) {
+    alert("Please fill all fields");
+    return;
+  }
+
   try {
     const res = await loginUser({ email, password });
 
-    console.log("FULL RESPONSE:", res.data);
-
-    // 🔥 old data clear (important)
     localStorage.clear();
 
     localStorage.setItem("token", res.data.token);
     localStorage.setItem("role", res.data.role);
 
-    // ✅ CORRECT USER STORE
     localStorage.setItem(
       "user",
       JSON.stringify({
@@ -99,11 +137,6 @@ const handleLogin = async () => {
       })
     );
 
-    console.log("STORED USER:", {
-      name: res.data.user?.name,
-      email: res.data.user?.email,
-    });
-
     if (res.data.role === "admin") {
       navigate("/dashboard/admin");
     } else {
@@ -111,8 +144,7 @@ const handleLogin = async () => {
     }
 
   } catch (err) {
-    alert("Login Failed ❌");
-    console.log(err);
+    alert(err.response?.data?.message || "Login Failed ❌");
   }
 };
   return (

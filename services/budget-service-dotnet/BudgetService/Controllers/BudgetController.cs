@@ -42,7 +42,22 @@ namespace BudgetService.Controllers
         [HttpGet]
 public IActionResult getAllBudgets()
 {
-    var result = service.GetAllBudgets(); // 👈 service me banana padega
+    var result = service.GetAllBudgets(); 
+    return Ok(result);
+}
+// UPDATE Budget
+[HttpPut("{eventId}")]
+public IActionResult updateBudget(int eventId, [FromBody] Budget budget)
+{
+    var result = service.UpdateBudget(eventId, budget);
+    return Ok(result);
+}
+
+// DELETE Budget
+[HttpDelete("{eventId}")]
+public IActionResult deleteBudget(int eventId)
+{
+    var result = service.DeleteBudget(eventId);
     return Ok(result);
 }
     }
